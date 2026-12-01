@@ -1,4 +1,4 @@
-<!ENTITY language "no"> <!-- this is bokmal, `nb' -->
+<!ENTITY language "nb"> <!-- bokmal; DocBook has no "no" strings -->
 
 <!-- These entities should be translated, should therefore be stored
      separately. -->
