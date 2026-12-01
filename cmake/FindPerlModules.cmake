@@ -46,6 +46,7 @@ if (PERL_EXECUTABLE)
         find_package_handle_standard_args(PerlModules_${_comp}
             REQUIRED_VARS
                 PerlModules_${_comp_sanitised}_FOUND
+            NAME_MISMATCHED
             )
     endforeach()
 endif()
