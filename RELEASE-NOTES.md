@@ -5,6 +5,7 @@ Sonic Frameworks Doctools builds the help manuals that come with SonicDE apps.
 ## Unreleased
 
 - Help manuals are built with SonicDE's own manual settings even when KDE's are installed on the same system.
+- Norwegian Bokmål manuals now show their headings, notes and page footers in Norwegian instead of English.
 
 ## 6.31.0.1 (2026-11-10)
 
