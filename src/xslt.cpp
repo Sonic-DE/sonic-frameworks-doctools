@@ -154,11 +154,6 @@ QString KDocTools::transform(const QString &pat, const QString &tss, const QList
     if (!style_sheet) {
         return parsed;
     }
-    if (style_sheet->indent == 1) {
-        xmlIndentTreeOutput = 1;
-    } else {
-        xmlIndentTreeOutput = 0;
-    }
 
     INFO(i18n("Parsing document"));
 
