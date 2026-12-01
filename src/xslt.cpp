@@ -401,7 +401,8 @@ QStringList locateFilesInDtdResource(const QString &file, const QStandardPaths::
 QStringList getKDocToolsCatalogs()
 {
     // Find all catalogs as catalog*.xml, and add them to the list, starting
-    // from catalog.xml (the main one).
+    // from catalog.xml (the main one). Directories keep their search order, so
+    // a higher-priority installation's catalogs come before a lower one's.
     const QStringList dirNames = locateFilesInDtdResource(QStringLiteral("customization"), QStandardPaths::LocateDirectory);
     if (dirNames.isEmpty()) {
         return QStringList();
@@ -411,14 +412,16 @@ QStringList getKDocToolsCatalogs()
         QDir customizationDir = QDir(customizationDirName);
         const QStringList catalogFileFilters(QStringLiteral("catalog*.xml"));
         const QFileInfoList catalogInfoFiles = customizationDir.entryInfoList(catalogFileFilters, QDir::Files, QDir::Name);
+        QStringList dirCatalogs;
         for (const QFileInfo &fileInfo : catalogInfoFiles) {
             const QString fullFileName = QUrl::fromLocalFile(fileInfo.absoluteFilePath()).toEncoded();
             if (fileInfo.fileName() == QStringLiteral("catalog.xml")) {
-                catalogFiles.prepend(fullFileName);
+                dirCatalogs.prepend(fullFileName);
             } else {
-                catalogFiles.append(fullFileName);
+                dirCatalogs.append(fullFileName);
             }
         }
+        catalogFiles += dirCatalogs;
     }
 
     return catalogFiles;
