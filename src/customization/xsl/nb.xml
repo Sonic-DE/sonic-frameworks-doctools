@@ -1,0 +1,7 @@
+<l:i18n xmlns:l="http://docbook.sourceforge.net/xmlns/l10n/1.0">
+<l:l10n language="nb" english-language-name="Norwegian Bokmal">
+   <l:gentext key="footer-doc-comment" text="&#216;nsker du &#229; kommentere eller bidra med en oppdatering av denne siden?"/>
+   <l:gentext key="footer-doc-feedback" text="Send tilbakemelding til "/>
+   <l:gentext key="footer-doc-teamname" text="KDE-dokumentasjonsgruppen"/>
+</l:l10n>
+</l:i18n>
